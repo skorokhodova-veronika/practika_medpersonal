@@ -3,8 +3,8 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using System.Globalization;
 
-namespace practika_medpersonal
-{
+namespace practika_medpersonal;
+
 public partial class MainWindow : Window
 {
 private const double DoctorsNorm = 40;
@@ -15,83 +15,124 @@ public MainWindow()
 InitializeComponent();
 }
 
-private void ButtonCalculate_Click(object? sender, RoutedEventArgs e)
+private void CalculateDoctors_Click(object? sender, RoutedEventArgs e)
 {
+Calculate(1);
+}
+
+private void CalculateAllStaff_Click(object? sender, RoutedEventArgs e)
+{
+Calculate(2);
+}
+
+private void CalculateAssessment_Click(object? sender, RoutedEventArgs e)
+{
+Calculate(3);
+}
+
+private void Calculate(int mode)
+{
+ResultText.Text = "";
+ResultText.Foreground = Brushes.Black;
+
 string region = RegionNameBox.Text?.Trim() ?? "";
 
-if (string.IsNullOrWhiteSpace(region))
+if (region.Length == 0)
 {
 ShowError("Введите название области.");
 return;
 }
 
-if (!TryParseNumber(PopulationBox.Text, out double population) || population <= 0)
+if (!TryParseNumber(PopulationBox.Text, out double population)
+|| population <= 0)
    {
-   ShowError("Введите корректное население.");
+   ShowError("Население должно быть больше нуля.");
    return;
    }
 
-if (!int.TryParse(DoctorsBox.Text, out int doctors) || doctors < 0)
+   if (!int.TryParse(DoctorsBox.Text, out int doctors)
+|| doctors < 0)
   {
-  ShowError("Введите корректное количество врачей.");
+  ShowError("Количество врачей должно быть целым числом от 0.");
   return;
   }
 
-if (!int.TryParse(MedicalStaffBox.Text, out int nurses) || nurses < 0)
+  if (!int.TryParse(MedicalStaffBox.Text, out int staff)
+|| staff < 0)
   {
-  ShowError("Введите корректное количество среднего медперсонала.");
+  ShowError("Количество медперсонала должно быть целым числом от 0.");
   return;
   }
 
-  double d = doctors / population * 10;
-  double n = nurses / population * 10;
-  double total = d + n;
+  double doctorsRate = doctors * 10.0 / population;
+  double totalRate = (doctors + staff) * 10.0 / population;
+
   bool shortage;
   string result;
 
-  if (DoctorsRadio.IsChecked == true)
+  if (mode == 1)
   {
-shortage = d < DoctorsNorm;
-  result = $"Область: {region}\nВрачей на 10 тыс.: {d:F2}\n" +
-  $"Оценка: {(shortage ? "Нехватка врачей" : "Норма")}";
+shortage = doctorsRate < DoctorsNorm;
+  result = $"Врачи на 10 тыс. населения: {doctorsRate:F2}.";
+  result += shortage
+  ? "\nНехватка врачей."
+  : "\nНорма обеспеченности врачами.";
   }
-  else if (AllStaffRadio.IsChecked == true)
+  else if (mode == 2)
   {
-shortage = total < AllStaffNorm;
-  result = $"Область: {region}\nВсего медработников на 10 тыс.: {total:F2}\n" +
-  $"Оценка: {(shortage ? "Нехватка медработников" : "Норма")}";
+shortage = totalRate < AllStaffNorm;
+  result = $"Медработники на 10 тыс. населения: {totalRate:F2}.";
+  result += shortage
+  ? "\nНехватка медперсонала."
+  : "\nНорма обеспеченности медперсоналом.";
   }
   else
   {
-bool ds = d < DoctorsNorm;
-bool ns = total < AllStaffNorm;
-  shortage = ds || ns;
-  result = $"Область: {region}\nВрачей на 10 тыс.: {d:F2}\n" +
-  $"Среднего медперсонала на 10 тыс.: {n:F2}\n" +
-  $"Всего на 10 тыс.: {total:F2}\n" +
-  $"Оценка: {(shortage ? "Нехватка кадров" : "Норма")}";
-  if (ds) result += "\nНе хватает врачей.";
-  if (ns) result += "\nНе хватает среднего медперсонала.";
+shortage = doctorsRate < DoctorsNorm
+|| totalRate < AllStaffNorm;
+
+  result = shortage
+  ? "Обеспеченность кадрами ниже нормы."
+  : "Область обеспечена медицинскими кадрами.";
   }
 
-  ResultText.Text = result;
-  ResultText.Foreground = shortage && HighlightShortageCheckBox.IsChecked == true
-  ? Brushes.Red : Brushes.DarkSlateGray;
-  ResultText.FontWeight = shortage && HighlightShortageCheckBox.IsChecked == true
-  ? FontWeight.Bold : FontWeight.Normal;
+  ResultText.Text = $"Область: {region}\n{result}";
   }
 
-  private bool TryParseNumber(string? value, out double number)
+  private bool TryParseNumber(string? text, out double value)
   {
-  return double.TryParse(value, NumberStyles.Any, CultureInfo.CurrentCulture, out number)
-  || double.TryParse(value, NumberStyles.Any, CultureInfo.InvariantCulture, out number);
+  return double.TryParse(text, NumberStyles.Number,
+  CultureInfo.CurrentCulture, out value)
+  || double.TryParse(text, NumberStyles.Number,
+  CultureInfo.InvariantCulture, out value);
   }
 
   private void ShowError(string message)
   {
   ResultText.Text = message;
-  ResultText.Foreground = Brushes.DarkRed;
-  ResultText.FontWeight = FontWeight.Bold;
+  ResultText.Foreground = Brushes.Red;
   }
+
+  private void Clear_Click(object? sender, RoutedEventArgs e)
+  {
+  RegionNameBox.Clear();
+  PopulationBox.Clear();
+  DoctorsBox.Clear();
+  MedicalStaffBox.Clear();
+  ResultText.Text = "";
+  ResultText.Foreground = Brushes.Black;
+  }
+
+  private void ToggleToolBar_Click(object? sender, RoutedEventArgs e)
+  {
+  ToolBarPanel.IsVisible = !ToolBarPanel.IsVisible;
+  }
+
+  private void Help_Click(object? sender, RoutedEventArgs e)
+  {
+  ResultText.Foreground = Brushes.Black;
+  ResultText.Text =
+  "Программа рассчитывает обеспеченность области "
+  + "врачами и медицинским персоналом.";
   }
   }
