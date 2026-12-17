@@ -4,6 +4,50 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="practika_medpersonal.MainWindow"
-        Title="practika_medpersonal">
-    Welcome to Avalonia!
+        Title="Обеспеченность области медперсоналом">
+    <Grid RowDefinitions="Auto,*">
+        <StackPanel Grid.Row="0" Background="#FFB6C1">
+            <TextBlock Margin="10" FontSize="18" FontWeight="Bold" Foreground="#8A3A5C">
+                Обеспеченность области медперсоналом
+            </TextBlock>
+        </StackPanel>
+
+        <Grid Grid.Row="1" Background="#FFF0F5">
+            <StackPanel Margin="50" Spacing="40" Width="700" HorizontalAlignment="Left">
+
+                <Grid ColumnDefinitions="220,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                      RowSpacing="20" ColumnSpacing="10">
+
+                    <Label Grid.Row="0" Grid.Column="0"
+                           Content="Название области:" VerticalAlignment="Center" Foreground="#8A3A5C"/>
+                    <TextBox Grid.Row="0" Grid.Column="1" BorderBrush="Pink"
+                             Height="30" VerticalContentAlignment="Center"/>
+
+                    <Label Grid.Row="1" Grid.Column="0"
+                           Content="Население (тыс. чел.):" Foreground="#8A3A5C"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" BorderBrush="Pink"
+                             Height="30" VerticalContentAlignment="Center"/>
+
+                    <Label Grid.Row="2" Grid.Column="0"
+                           Content="Количество врачей:" Foreground="#8A3A5C"/>
+                    <TextBox Grid.Row="2" Grid.Column="1" BorderBrush="Pink"
+                             Height="30" VerticalContentAlignment="Center"/>
+
+                    <Label Grid.Row="3" Grid.Column="0"
+                           Content="Средний медперсонал:" Foreground="#8A3A5C"/>
+                    <TextBox Grid.Row="3" Grid.Column="1" BorderBrush="Pink"
+                             Height="30" VerticalContentAlignment="Center"/>
+
+                    <Label Grid.Row="4" Grid.Column="0"
+                           Content="Результат:" VerticalAlignment="Center" Foreground="#8A3A5C"/>
+                    <TextBlock Grid.Row="4" Grid.Column="1" x:Name="ResultText"
+                               Text="—" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="#4A2A38"/>
+                </Grid>
+
+                <Button Height="30" Width="120" HorizontalAlignment="Center"
+                        Click="ButtonCalculate_Click"
+                        Content="Рассчитать" Background="#E5528B" CornerRadius="6"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
 </Window>
