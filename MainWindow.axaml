@@ -27,25 +27,25 @@
                         <Label Grid.Row="0" Grid.Column="0"
                                Content="Название области:" VerticalAlignment="Center"
                                Foreground="#8A3A5C"/>
-                        <TextBox Grid.Row="0" Grid.Column="1"
+                        <TextBox x:Name="RegionNameBox" Grid.Row="0" Grid.Column="1"
                                  Height="32" BorderBrush="Pink"/>
 
                         <Label Grid.Row="1" Grid.Column="0"
                                Content="Население (тыс. чел.):" VerticalAlignment="Center"
                                Foreground="#8A3A5C"/>
-                        <TextBox Grid.Row="1" Grid.Column="1"
+                        <TextBox x:Name="PopulationBox" Grid.Row="1" Grid.Column="1"
                                  Height="32" BorderBrush="Pink"/>
 
                         <Label Grid.Row="2" Grid.Column="0"
                                Content="Количество врачей:" VerticalAlignment="Center"
                                Foreground="#8A3A5C"/>
-                        <TextBox Grid.Row="2" Grid.Column="1"
+                        <TextBox x:Name="DoctorsBox" Grid.Row="2" Grid.Column="1"
                                  Height="32" BorderBrush="Pink"/>
 
                         <Label Grid.Row="3" Grid.Column="0"
                                Content="Средний медперсонал:" VerticalAlignment="Center"
                                Foreground="#8A3A5C"/>
-                        <TextBox Grid.Row="3" Grid.Column="1"
+                        <TextBox x:Name="MedicalStaffBox" Grid.Row="3" Grid.Column="1"
                                  Height="32" BorderBrush="Pink"/>
                     </Grid>
 
@@ -55,28 +55,29 @@
 
                     <StackPanel Spacing="15">
 
-                        <RadioButton GroupName="Operation"
+                        <RadioButton x:Name="DoctorsRadio" GroupName="Operation"
                                      Content="Число врачей на 10 тыс. населения"
                                      Foreground="#8A3A5C"
                                      IsChecked="True"/>
-                        <RadioButton GroupName="Operation"
+                        <RadioButton x:Name="AllStaffRadio" GroupName="Operation"
                                      Foreground="#8A3A5C"
                                      Content="Общее число медработников на 10 тыс. населения"/>
-                        <RadioButton GroupName="Operation"
+                        <RadioButton x:Name="StaffAssessmentRadio" GroupName="Operation"
                                      Foreground="#8A3A5C"
                                      Content="Оценка обеспеченности медицинскими кадрами"/>
-                        <CheckBox Foreground="#8A3A5C"
+                        <CheckBox x:Name="HighlightShortageCheckBox"
+                                  Foreground="#8A3A5C"
                                   Content="Выделить нехватку кадров"/>
 
                     </StackPanel>
 
                     <TextBlock Text="Результат:" FontSize="17"
-                               FontWeight="Bold" Foreground="#8A3A5C"/>
+                               FontWeight="Bold"
+                               Foreground="#8A3A5C"/>
 
-                    <TextBlock x:Name="ResultText" Text="-"
-                               Foreground="#4A2A38"/>
+                    <TextBlock x:Name="ResultText" Text="-"/>
 
-                    <Button Width="150" Height="38"
+                    <Button x:Name="CalculateButton" Width="150" Height="38"
                             HorizontalAlignment="Center"
                             Click="ButtonCalculate_Click" Content="Рассчитать"
                             Background="#E5528B" Foreground="white"/>
