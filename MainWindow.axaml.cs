@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using System.Globalization;
+using System.IO;
 
 namespace practika_medpersonal;
 
@@ -13,6 +14,7 @@ private const double AllStaffNorm = 100;
 public MainWindow()
 {
 InitializeComponent();
+LoadSettings();
 }
 
 private void CalculateDoctors_Click(object? sender, RoutedEventArgs e)
@@ -135,4 +137,44 @@ shortage = doctorsRate < DoctorsNorm
   "Программа рассчитывает обеспеченность области "
   + "врачами и медицинским персоналом.";
   }
-  }
+    private async void SettingsParams_Click(object? sender, RoutedEventArgs e)
+    {
+        var win = new SettingsWindow((int)Width, GetColorHex());
+        await win.ShowDialog(this);
+
+        if (win.Ok)
+        {
+            Width = win.NewWidth;
+            Background = new SolidColorBrush(Color.Parse(win.NewColor));
+            SaveSettings();
+        }
+    }
+
+    private void SaveSettings()
+    {
+        using var w = new StreamWriter("settings.txt", false);
+        w.WriteLine((int)Width);
+        w.WriteLine(GetColorHex());
+    }
+
+    private string GetColorHex()
+    {
+        var c = (Background as ISolidColorBrush)?.Color ?? Color.Parse("#FFF0F5");
+
+        if (c == Color.Parse("#FFFFFF")) return "#FFFFFF";
+        if (c == Color.Parse("#F0F8FF")) return "#F0F8FF";
+        return "#FFF0F5";
+    }
+
+    private void LoadSettings()
+    {
+        if (!File.Exists("settings.txt")) return;
+
+        string[] lines = File.ReadAllLines("settings.txt");
+        if (lines.Length < 2) return;
+
+        if (int.TryParse(lines[0], out int w)) Width = w;
+        if (Color.TryParse(lines[1], out Color c))
+            Background = new SolidColorBrush(c);
+    }
+}

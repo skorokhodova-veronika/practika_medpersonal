@@ -27,6 +27,10 @@
             <MenuItem Header="Настройки" FontSize="20">
                 <MenuItem Header="Показать / скрыть панель"
                           Click="ToggleToolBar_Click"/>
+                <MenuItem Header="Настройки">
+                    <MenuItem Header="Параметры окна"
+                              Click="SettingsParams_Click"/>
+                </MenuItem>
             </MenuItem>
             <MenuItem Header="Справка" FontSize="20">
                 <MenuItem Header="О программе"

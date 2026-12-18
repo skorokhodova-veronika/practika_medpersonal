@@ -1,0 +1,50 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" Width="360" Height="340"
+        x:Class="practika_medpersonal.SettingsWindow"
+        Title="SettingsWindow">
+    <Window.Styles>
+        <StyleInclude Source="/Styles/MyStyles.axaml"/>
+    </Window.Styles>
+
+    <StackPanel Margin="5" Spacing="1">
+        <TextBlock Text="Настройки окна"
+                   FontSize="16" FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+
+        <TextBlock Text="Цвет фона:" FontWeight="Bold"/>
+        <RadioButton x:Name="PinkRadio"
+                     GroupName="ColorGroup"
+                     Content="Розовый"/>
+        <RadioButton x:Name="WhiteRadio"
+                     GroupName="ColorGroup"
+                     Content="Белый"/>
+        <RadioButton x:Name="BlueRadio"
+                     GroupName="ColorGroup"
+                     Content="Голубой"/>
+
+        <TextBlock Text="Ширина окна:"
+                   FontWeight="Bold"
+                   Margin="0,6,0,0"/>
+        <RadioButton x:Name="Width950Radio"
+                     GroupName="WidthGroup"
+                     Content="950"/>
+        <RadioButton x:Name="Width1100Radio"
+                     GroupName="WidthGroup"
+                     Content="1100"/>
+        <RadioButton x:Name="Width1250Radio"
+                     GroupName="WidthGroup"
+                     Content="1250"/>
+
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="10"
+                    Margin="0,8,0,0">
+            <Button Content="Применить" Click="Apply_Click"/>
+            <Button Content="Отмена" Click="Cancel_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
+
