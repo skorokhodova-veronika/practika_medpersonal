@@ -5,34 +5,20 @@
         Width="950" Height="600"
         MinWidth="900" MinHeight="550"
         Background="#FFF0F5">
-
     <Window.Styles>
         <StyleInclude Source="/Styles/MyStyles.axaml"/>
     </Window.Styles>
-
     <DockPanel>
         <Menu DockPanel.Dock="Top">
-            <MenuItem Header="Расчёт" FontSize="20">
-                <MenuItem Header="Врачи на 10 тыс. населения"
-                          Click="CalculateDoctors_Click"/>
-                <MenuItem Header="Все медработники на 10 тыс."
-                          Click="CalculateAllStaff_Click"/>
-                <MenuItem Header="Оценка обеспеченности"
-                          Click="CalculateAssessment_Click"/>
-            </MenuItem>
-            <MenuItem Header="Ввод данных" FontSize="20">
+            <MenuItem Header="Ввод данных">
                 <MenuItem Header="Очистить поля"
                           Click="Clear_Click"/>
             </MenuItem>
-            <MenuItem Header="Настройки" FontSize="20">
-                <MenuItem Header="Показать / скрыть панель"
-                          Click="ToggleToolBar_Click"/>
-                <MenuItem Header="Настройки">
-                    <MenuItem Header="Параметры окна"
-                              Click="SettingsParams_Click"/>
-                </MenuItem>
+            <MenuItem Header="Настройки">
+                <MenuItem Header="Параметры окна"
+                          Click="SettingsParams_Click"/>
             </MenuItem>
-            <MenuItem Header="Справка" FontSize="20">
+            <MenuItem Header="Справка">
                 <MenuItem Header="О программе"
                           Click="Help_Click"/>
             </MenuItem>
@@ -43,62 +29,60 @@
                     Orientation="Horizontal"
                     HorizontalAlignment="Left"
                     Spacing="12" Margin="10">
-            <Button Content="Врачи" FontSize="20"
-                    Click="CalculateDoctors_Click"/>
-            <Button Content="Медперсонал" FontSize="20"
-                    Click="CalculateAllStaff_Click"/>
-            <Button Content="Оценка кадров" FontSize="20"
-                    Click="CalculateAssessment_Click"/>
         </StackPanel>
 
         <StackPanel>
-            <StackPanel HorizontalAlignment="Left"
+            <StackPanel HorizontalAlignment="Center"
                         VerticalAlignment="Top"
-                        Width="820" Margin="20" Spacing="20">
+                        Width="820"
+                        Margin="0,30,0,0"
+                        Spacing="20">
                 <TextBlock
                     Text="Обеспеченность области медицинским персоналом"
-                    FontSize="25" FontWeight="Bold"
+                    FontSize="23" FontWeight="Bold"
                     HorizontalAlignment="Center"
                     TextWrapping="Wrap"/>
 
-                <Grid ColumnDefinitions="330,*">
+                <Grid ColumnDefinitions="320,*">
                     <TextBlock Text="Название области:"
-                               FontSize="17"
                                FontWeight="Bold"
+                               FontSize="16"
                                VerticalAlignment="Center"/>
                     <TextBox x:Name="RegionNameBox"
+                             TextChanged="Input_TextChanged"
                              Grid.Column="1"/>
                 </Grid>
 
-                <Grid ColumnDefinitions="330,*">
+                <Grid ColumnDefinitions="320,*">
                     <TextBlock Text="Население (тыс. человек):"
-                               FontSize="17"
                                FontWeight="Bold"
+                               FontSize="16"
                                VerticalAlignment="Center"/>
                     <TextBox x:Name="PopulationBox"
+                             TextChanged="Input_TextChanged"
                              Grid.Column="1"/>
                 </Grid>
 
-                <Grid ColumnDefinitions="330,*">
+                <Grid ColumnDefinitions="320,*">
                     <TextBlock Text="Количество врачей:"
-                               FontSize="17"
                                FontWeight="Bold"
+                               FontSize="16"
                                VerticalAlignment="Center"/>
                     <TextBox x:Name="DoctorsBox"
+                             TextChanged="Input_TextChanged"
                              Grid.Column="1"/>
                 </Grid>
 
-                <Grid ColumnDefinitions="330,*">
+                <Grid ColumnDefinitions="320,*">
                     <TextBlock Text="Количество среднего медперсонала:"
-                               FontSize="17"
                                FontWeight="Bold"
+                               FontSize="16"
                                VerticalAlignment="Center"/>
                     <TextBox x:Name="MedicalStaffBox"
+                             TextChanged="Input_TextChanged"
                              Grid.Column="1"/>
                 </Grid>
-
                 <TextBlock Text="Результат:"
-                           Margin="7"
                            FontSize="20" FontWeight="Bold"/>
                 <Border Background="White"
                         BorderThickness="2" CornerRadius="5"
