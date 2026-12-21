@@ -1,11 +1,11 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="practika_medpersonal.MainWindow"
+        x:CompileBindings="False"
         Title="Обеспеченность области медперсоналом"
         Width="950" Height="600"
         MinWidth="900" MinHeight="550"
         Background="#FFF0F5">
-
     <Window.Styles>
         <StyleInclude Source="/Styles/MyStyles.axaml"/>
     </Window.Styles>
@@ -20,93 +20,81 @@
                 <MenuItem Header="Оценка обеспеченности"
                           Click="CalculateAssessment_Click"/>
             </MenuItem>
-            <MenuItem Header="Ввод данных" FontSize="20">
-                <MenuItem Header="Очистить поля"
-                          Click="Clear_Click"/>
-            </MenuItem>
-            <MenuItem Header="Настройки" FontSize="20">
-                <MenuItem Header="Показать / скрыть панель"
-                          Click="ToggleToolBar_Click"/>
-                <MenuItem Header="Настройки">
-                    <MenuItem Header="Параметры окна"
-                              Click="SettingsParams_Click"/>
-                </MenuItem>
-            </MenuItem>
-            <MenuItem Header="Справка" FontSize="20">
-                <MenuItem Header="О программе"
-                          Click="Help_Click"/>
-            </MenuItem>
+            <MenuItem Header="Очистить" FontSize="20"
+                      Click="Clear_Click"/>
+            <MenuItem Header="Настройки" FontSize="20"
+                      Click="SettingsParams_Click"/>
         </Menu>
 
-        <StackPanel x:Name="ToolBarPanel"
-                    DockPanel.Dock="Top"
-                    Orientation="Horizontal"
-                    HorizontalAlignment="Left"
-                    Spacing="12" Margin="10">
-            <Button Content="Врачи" FontSize="20"
-                    Click="CalculateDoctors_Click"/>
-            <Button Content="Медперсонал" FontSize="20"
-                    Click="CalculateAllStaff_Click"/>
-            <Button Content="Оценка кадров" FontSize="20"
-                    Click="CalculateAssessment_Click"/>
-        </StackPanel>
-
-        <StackPanel>
-            <StackPanel HorizontalAlignment="Left"
+        <ScrollViewer>
+            <StackPanel HorizontalAlignment="Center"
                         VerticalAlignment="Top"
-                        Width="820" Margin="20" Spacing="20">
+                        Width="820"
+                        Margin="0,30,0,0"
+                        Spacing="25">
                 <TextBlock
                     Text="Обеспеченность области медицинским персоналом"
-                    FontSize="25" FontWeight="Bold"
+                    FontSize="23" FontWeight="Bold"
                     HorizontalAlignment="Center"
                     TextWrapping="Wrap"/>
 
-                <Grid ColumnDefinitions="330,*">
+                <Grid ColumnDefinitions="350,*">
                     <TextBlock Text="Название области:"
-                               FontSize="17"
                                FontWeight="Bold"
+                               FontSize="18"
                                VerticalAlignment="Center"/>
                     <TextBox x:Name="RegionNameBox"
+                             Text="{Binding RegionName, Mode=TwoWay}"
                              Grid.Column="1"/>
                 </Grid>
 
-                <Grid ColumnDefinitions="330,*">
+                <Grid ColumnDefinitions="350,*">
                     <TextBlock Text="Население (тыс. человек):"
-                               FontSize="17"
                                FontWeight="Bold"
+                               FontSize="18"
                                VerticalAlignment="Center"/>
                     <TextBox x:Name="PopulationBox"
+                             Text="{Binding PopulationText, Mode=TwoWay}"
                              Grid.Column="1"/>
                 </Grid>
 
-                <Grid ColumnDefinitions="330,*">
+                <Grid ColumnDefinitions="350,*">
                     <TextBlock Text="Количество врачей:"
-                               FontSize="17"
                                FontWeight="Bold"
+                               FontSize="18"
                                VerticalAlignment="Center"/>
                     <TextBox x:Name="DoctorsBox"
+                             Text="{Binding DoctorsText, Mode=TwoWay}"
                              Grid.Column="1"/>
                 </Grid>
 
-                <Grid ColumnDefinitions="330,*">
+                <Grid ColumnDefinitions="350,*">
                     <TextBlock Text="Количество среднего медперсонала:"
-                               FontSize="17"
                                FontWeight="Bold"
+                               FontSize="18"
                                VerticalAlignment="Center"/>
                     <TextBox x:Name="MedicalStaffBox"
+                             Text="{Binding StaffText, Mode=TwoWay}"
                              Grid.Column="1"/>
                 </Grid>
 
+                <CheckBox x:Name="AssessmentCheckBox"
+                          Content="Оценка кадров"
+                          FontWeight="Bold"
+                          FontSize="20"
+                          Foreground="#8A3A5C"
+                          IsChecked="{Binding IsAssessmentChecked, Mode=TwoWay}"/>
+
                 <TextBlock Text="Результат:"
-                           Margin="7"
-                           FontSize="20" FontWeight="Bold"/>
+                           FontSize="22" FontWeight="Bold"/>
                 <Border Background="White"
                         BorderThickness="2" CornerRadius="5"
                         Padding="12" MinHeight="65">
                     <TextBlock x:Name="ResultText"
+                               Text="{Binding ResultDisplay}"
                                FontSize="18" TextWrapping="Wrap"/>
                 </Border>
             </StackPanel>
-        </StackPanel>
+        </ScrollViewer>
     </DockPanel>
 </Window>
