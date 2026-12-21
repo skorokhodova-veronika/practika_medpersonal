@@ -7,15 +7,8 @@
       "RelativeMoniker": "D:0:0:{45D5D165-20CF-9C80-8CED-B58409F8A5AD}|practika_medpersonal.csproj|solutionrelative:mainwindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{45D5D165-20CF-9C80-8CED-B58409F8A5AD}|practika_medpersonal.csproj|c:\\users\\roni_skorik\\source\\repos\\practika_medpersonal\\mainwindow.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45D5D165-20CF-9C80-8CED-B58409F8A5AD}|practika_medpersonal.csproj|solutionrelative:mainwindow.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{45D5D165-20CF-9C80-8CED-B58409F8A5AD}|practika_medpersonal.csproj|c:\\users\\roni_skorik\\source\\repos\\practika_medpersonal\\settingswindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
       "RelativeMoniker": "D:0:0:{45D5D165-20CF-9C80-8CED-B58409F8A5AD}|practika_medpersonal.csproj|solutionrelative:settingswindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\roni_skorik\\AppData\\Local\\Temp\\.vsdbgsrc\\680b7691211dd843cf1bf58cbcf752f96a5f7faab4fc8a12217e3ea626d62874\\practika_medpersonal.MainWindow.g.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{45D5D165-20CF-9C80-8CED-B58409F8A5AD}|practika_medpersonal.csproj|c:\\users\\roni_skorik\\source\\repos\\practika_medpersonal\\styles\\mystyles.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
@@ -24,6 +17,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{45D5D165-20CF-9C80-8CED-B58409F8A5AD}|practika_medpersonal.csproj|c:\\users\\roni_skorik\\source\\repos\\practika_medpersonal\\settingswindow.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{45D5D165-20CF-9C80-8CED-B58409F8A5AD}|practika_medpersonal.csproj|solutionrelative:settingswindow.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45D5D165-20CF-9C80-8CED-B58409F8A5AD}|practika_medpersonal.csproj|c:\\users\\roni_skorik\\source\\repos\\practika_medpersonal\\mainwindow.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45D5D165-20CF-9C80-8CED-B58409F8A5AD}|practika_medpersonal.csproj|solutionrelative:mainwindow.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -33,7 +30,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
@@ -46,20 +43,6 @@
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "practika_medpersonal.MainWindow.g.cs",
-              "DocumentMoniker": "C:\\Users\\roni_skorik\\AppData\\Local\\Temp\\.vsdbgsrc\\680b7691211dd843cf1bf58cbcf752f96a5f7faab4fc8a12217e3ea626d62874\\practika_medpersonal.MainWindow.g.cs",
-              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\680b7691211dd843cf1bf58cbcf752f96a5f7faab4fc8a12217e3ea626d62874\\practika_medpersonal.MainWindow.g.cs",
-              "ToolTip": "C:\\Users\\roni_skorik\\AppData\\Local\\Temp\\.vsdbgsrc\\680b7691211dd843cf1bf58cbcf752f96a5f7faab4fc8a12217e3ea626d62874\\practika_medpersonal.MainWindow.g.cs [\u0422\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u0435\u043D\u0438\u0435]",
-              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\680b7691211dd843cf1bf58cbcf752f96a5f7faab4fc8a12217e3ea626d62874\\practika_medpersonal.MainWindow.g.cs [\u0422\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u0435\u043D\u0438\u0435]",
-              "ViewState": "AgIAABIAAAAAAAAAAAAAACMAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T10:41:25.008Z",
-              "EditorCaption": " [\u0422\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u0435\u043D\u0438\u0435]",
-              "OwnerCaption": "practika_medpersonal.MainWindow.g.cs"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
               "Title": "SettingsWindow.axaml.cs",
               "DocumentMoniker": "C:\\Users\\roni_skorik\\source\\repos\\practika_medpersonal\\SettingsWindow.axaml.cs",
               "RelativeDocumentMoniker": "SettingsWindow.axaml.cs",
@@ -68,11 +51,12 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-18T08:32:06.599Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "SettingsWindow.axaml",
               "DocumentMoniker": "C:\\Users\\roni_skorik\\source\\repos\\practika_medpersonal\\SettingsWindow.axaml",
               "RelativeDocumentMoniker": "SettingsWindow.axaml",
@@ -85,7 +69,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 2,
               "Title": "MyStyles.axaml",
               "DocumentMoniker": "C:\\Users\\roni_skorik\\source\\repos\\practika_medpersonal\\Styles\\MyStyles.axaml",
               "RelativeDocumentMoniker": "Styles\\MyStyles.axaml",
@@ -102,8 +86,8 @@
               "Title": "MainWindow.axaml",
               "DocumentMoniker": "C:\\Users\\roni_skorik\\source\\repos\\practika_medpersonal\\MainWindow.axaml",
               "RelativeDocumentMoniker": "MainWindow.axaml",
-              "ToolTip": "C:\\Users\\roni_skorik\\source\\repos\\practika_medpersonal\\MainWindow.axaml*",
-              "RelativeToolTip": "MainWindow.axaml*",
+              "ToolTip": "C:\\Users\\roni_skorik\\source\\repos\\practika_medpersonal\\MainWindow.axaml",
+              "RelativeToolTip": "MainWindow.axaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-12-16T08:00:45.347Z",
               "EditorCaption": "",
@@ -111,16 +95,15 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "MainWindow.axaml.cs",
               "DocumentMoniker": "C:\\Users\\roni_skorik\\source\\repos\\practika_medpersonal\\MainWindow.axaml.cs",
               "RelativeDocumentMoniker": "MainWindow.axaml.cs",
-              "ToolTip": "C:\\Users\\roni_skorik\\source\\repos\\practika_medpersonal\\MainWindow.axaml.cs*",
-              "RelativeToolTip": "MainWindow.axaml.cs*",
-              "ViewState": "AgIAADMAAAAAAAAAAAAmwEQAAAAFAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\roni_skorik\\source\\repos\\practika_medpersonal\\MainWindow.axaml.cs",
+              "RelativeToolTip": "MainWindow.axaml.cs",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAiwI0AAABAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-16T08:00:41.226Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             }
           ]
