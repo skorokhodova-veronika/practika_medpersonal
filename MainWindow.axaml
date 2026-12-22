@@ -26,7 +26,7 @@
                       Click="SettingsParams_Click"/>
         </Menu>
 
-        <ScrollViewer>
+        <StackPanel>
             <StackPanel HorizontalAlignment="Center"
                         VerticalAlignment="Top"
                         Width="820"
@@ -95,6 +95,6 @@
                                FontSize="18" TextWrapping="Wrap"/>
                 </Border>
             </StackPanel>
-        </ScrollViewer>
+        </StackPanel>
     </DockPanel>
 </Window>
